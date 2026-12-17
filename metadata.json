@@ -1,0 +1,6 @@
+{
+  "name": "Dark Lime Portal",
+  "description": "Стартовая тёмная тема с кислотно-зелёным акцентом для игрового каталога и базы знаний.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

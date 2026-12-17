@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg-canvas: #111215;
+  --color-bg-sidebar: #141519;
+  --color-bg-card: #191B1F;
+  --color-bg-card-hover: #1E2026;
+  --color-bg-input: #17191D;
+
+  --color-border-subtle: #252830;
+  --color-border-strong: #323640;
+
+  --color-text-primary: #F4F5F7;
+  --color-text-secondary: #8E939D;
+  --color-text-muted: #5C616B;
+
+  --color-lime-accent: #B4FF00;
+  --color-lime-hover: #A3EB00;
+  --color-lime-ink: #0D0E11;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 8px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    max-height: 180px;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(24px, 4px, 0) scale(0.96);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-out {
+  overflow: hidden;
+  pointer-events: none;
+  animation: toastOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.bg-tactical-dots {
+  background-color: #111215;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #141519;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #2A2D35;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #B4FF00;
+}
